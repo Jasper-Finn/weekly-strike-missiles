@@ -1,5 +1,9 @@
 import { db, initDefaultCategories, type CategoryRow, type ExpenseRow } from '../data/db'
 
+// ====== 导航页面类型 ======
+
+export type Page = 'add' | 'list' | 'chart' | 'categories' | 'snake'
+
 // ====== 类型定义（与之前相同） ======
 
 export interface Category {

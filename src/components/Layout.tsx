@@ -1,6 +1,5 @@
 import { ReactNode } from 'react'
-
-type Page = 'add' | 'list' | 'chart' | 'categories'
+import type { Page } from '../types'
 
 interface LayoutProps {
   children: ReactNode
@@ -46,6 +45,24 @@ export default function Layout({ children, currentPage, onNavigate }: LayoutProp
               <span className="text-sm">{item.label}</span>
             </button>
           ))}
+
+          {/* 分隔线 */}
+          <div className="mx-4 my-2 border-t border-gray-200" />
+
+          {/* 贪吃蛇小游戏 */}
+          <button
+            onClick={() => onNavigate('snake')}
+            className={`
+              flex items-center gap-3 px-5 py-3 mx-2 rounded-lg text-left transition-all duration-150
+              ${currentPage === 'snake'
+                ? 'bg-green-50 text-green-700 font-medium shadow-sm'
+                : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
+              }
+            `}
+          >
+            <span className="text-lg">🐍</span>
+            <span className="text-sm">贪吃蛇</span>
+          </button>
         </nav>
 
         {/* 右侧内容区 */}
